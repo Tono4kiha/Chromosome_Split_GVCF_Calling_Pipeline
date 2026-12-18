@@ -136,7 +136,7 @@ ${GATK} \
 && rm -f ${fq_name}.sort.bam
 
 echo "--- Step 5/5: markdup BAM index ---"
-/dellfsqd2/ST_OCEAN/USER/c-miaochunlong/miniforge3/envs/telogator2/bin/samtools index ${fq_name}.sort.markdup.bam
+${samtools} index ${fq_name}.sort.markdup.bam
 
 echo "========== minibwa 比对完成：${fq_name} =========="
 echo "结束时间: \$(date)"
@@ -151,7 +151,7 @@ echo "[OK] BWA 脚本 → ${scriptdir}/${fq_name}.bwa.sh"
 
 if [ ! -f "${ref_genome}.fai" ]; then
     echo "生成参考基因组索引..."
-    samtools faidx "${ref_genome}"
+    ${samtools} faidx "${ref_genome}"
 fi
 
 chr_list=($(cut -f1 "${ref_genome}.fai"))
